@@ -509,4 +509,36 @@ mod tests {
         let msg = h.editor.message.as_ref().unwrap();
         assert!(msg.contains("a  1 col 1"));
     }
+
+    #[test]
+    fn oil_command_opens_and_write_applies_rename() {
+        let tmp = tempfile::tempdir().unwrap();
+        let original_dir = std::env::current_dir().unwrap();
+        std::env::set_current_dir(tmp.path()).unwrap();
+
+        std::fs::File::create(tmp.path().join("old.txt")).unwrap();
+
+        let mut h = TestHarness::new("hello");
+        h.feed(":Oil<CR>");
+
+        let buffer_id = h.ui.current_tab().current_window().buffer_id;
+        assert!(h.editor.oil_trees.contains_key(&buffer_id));
+        let buf = h
+            .editor
+            .buffers
+            .iter_mut()
+            .find(|b| b.id == buffer_id)
+            .unwrap();
+        assert!(buf.name.starts_with("oil://"));
+
+        buf.set_text("📄 renamed.txt");
+        buf.dirty = true;
+
+        h.feed(":w<CR>");
+
+        assert!(tmp.path().join("renamed.txt").exists());
+        assert!(!tmp.path().join("old.txt").exists());
+
+        std::env::set_current_dir(original_dir).unwrap();
+    }
 }
