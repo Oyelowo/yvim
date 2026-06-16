@@ -1,0 +1,21 @@
+[package]
+name = "yvim_plugin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_api = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+walkdir = { workspace = true }
+serde_json = { workspace = true }
+toml = "0.8"
+dirs = "5"
+
+[dev-dependencies]
+tempfile = "3"
+quickcheck = { workspace = true }

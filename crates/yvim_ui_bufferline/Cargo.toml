@@ -1,0 +1,17 @@
+[package]
+name = "yvim_ui_bufferline"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_renderer = { workspace = true }
+yvim_buffer = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+unicode-width = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

@@ -1,0 +1,24 @@
+[package]
+name = "yvim_io"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+async-trait = { workspace = true }
+notify = { workspace = true, optional = true }
+notify-debouncer-full = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio-test = "0.4"
+quickcheck = { workspace = true }
+
+[features]
+default = ["notify-watcher"]
+notify-watcher = ["dep:notify", "dep:notify-debouncer-full"]

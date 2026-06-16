@@ -1,0 +1,25 @@
+[package]
+name = "yvim_vim_engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_rope = { workspace = true }
+yvim_vim_motions = { workspace = true }
+yvim_vim_operators = { workspace = true }
+yvim_vim_registers = { workspace = true }
+yvim_vim_marks = { workspace = true }
+yvim_vim_jumplist = { workspace = true }
+yvim_vim_undo = { workspace = true }
+yvim_vim_search = { workspace = true }
+yvim_vim_macros = { workspace = true }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

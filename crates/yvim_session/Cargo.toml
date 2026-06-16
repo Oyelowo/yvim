@@ -1,0 +1,22 @@
+[package]
+name = "yvim_session"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_ui = { workspace = true }
+yvim_vim_registers = { workspace = true }
+yvim_vim_marks = { workspace = true }
+yvim_vim_jumplist = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.14"
+quickcheck = { workspace = true }

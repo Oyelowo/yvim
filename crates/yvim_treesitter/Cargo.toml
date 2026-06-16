@@ -1,0 +1,15 @@
+[package]
+name = "yvim_treesitter"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_colors = { workspace = true }
+yvim_syntax = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

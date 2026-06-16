@@ -1,0 +1,20 @@
+[package]
+name = "yvim_vim_ex"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+description = "Ex command parser and executor for yvim"
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_ui = { workspace = true }
+yvim_vim_engine = { workspace = true }
+yvim_vim_search = { workspace = true }
+yvim_rope = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

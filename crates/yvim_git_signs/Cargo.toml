@@ -1,0 +1,18 @@
+[package]
+name = "yvim_git_signs"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_git = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true }
+quickcheck = { workspace = true }

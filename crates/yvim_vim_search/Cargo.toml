@@ -1,0 +1,17 @@
+[package]
+name = "yvim_vim_search"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+regex = { workspace = true }
+thiserror = { workspace = true }
+bitflags = { workspace = true }
+unicode-width = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

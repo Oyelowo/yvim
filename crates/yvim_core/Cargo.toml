@@ -1,0 +1,18 @@
+[package]
+name = "yvim_core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+serde = { workspace = true }
+bitflags = { workspace = true, features = ["serde"] }
+tracing = { workspace = true }
+unicode-width = { workspace = true }
+unicode-segmentation = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+quickcheck = { workspace = true }

@@ -1,0 +1,20 @@
+[package]
+name = "yvim_ui_statusline"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_ui = { workspace = true }
+yvim_renderer = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_git = { workspace = true }
+yvim_colors = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+unicode-width = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

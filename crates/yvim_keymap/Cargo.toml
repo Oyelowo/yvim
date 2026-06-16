@@ -1,0 +1,16 @@
+[package]
+name = "yvim_keymap"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_vim_engine = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+bitflags = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

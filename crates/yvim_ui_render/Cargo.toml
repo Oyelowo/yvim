@@ -1,0 +1,31 @@
+[package]
+name = "yvim_ui_render"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_renderer = { workspace = true }
+yvim_ui = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_colors = { workspace = true }
+yvim_vim_engine = { workspace = true }
+yvim_vim_search = { workspace = true }
+yvim_syntax = { workspace = true }
+yvim_ui_bufferline = { workspace = true }
+yvim_ui_statusline = { workspace = true }
+yvim_ui_popup = { workspace = true }
+yvim_ui_picker = { workspace = true }
+yvim_ui_menu = { workspace = true }
+yvim_ui_notify = { workspace = true }
+yvim_ui_tree = { workspace = true }
+yvim_ui_which_key = { workspace = true }
+yvim_ui_dashboard = { workspace = true }
+yvim_ui_terminal = { workspace = true }
+unicode-width = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

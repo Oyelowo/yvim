@@ -1,0 +1,18 @@
+[package]
+name = "yvim_vim_motions"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_rope = { workspace = true }
+yvim_vim_marks = { workspace = true }
+thiserror = { workspace = true }
+regex = { workspace = true }
+unicode-segmentation = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

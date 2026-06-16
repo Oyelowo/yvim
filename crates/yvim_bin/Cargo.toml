@@ -1,0 +1,74 @@
+[package]
+name = "yvim"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "yvim"
+path = "src/main.rs"
+
+[dev-dependencies]
+quickcheck = { workspace = true }
+tempfile = { workspace = true }
+
+[dependencies]
+yvim_core = { workspace = true }
+yvim_rope = { workspace = true }
+yvim_buffer = { workspace = true }
+yvim_terminal = { workspace = true }
+yvim_event_loop = { workspace = true }
+yvim_renderer = { workspace = true }
+yvim_ui = { workspace = true }
+yvim_ui_render = { workspace = true }
+yvim_vim_engine = { workspace = true }
+yvim_vim_motions = { workspace = true }
+yvim_vim_operators = { workspace = true }
+yvim_vim_registers = { workspace = true }
+yvim_vim_marks = { workspace = true }
+yvim_vim_jumplist = { workspace = true }
+yvim_vim_undo = { workspace = true }
+yvim_vim_search = { workspace = true }
+yvim_vim_macros = { workspace = true }
+yvim_leap = { workspace = true }
+yvim_ui_tree = { workspace = true }
+yvim_ui_picker = { workspace = true }
+yvim_ui_which_key = { workspace = true }
+yvim_ui_bufferline = { workspace = true }
+yvim_ui_statusline = { workspace = true }
+yvim_ui_notify = { workspace = true }
+yvim_ui_terminal = { workspace = true }
+yvim_ui_dashboard = { workspace = true }
+yvim_ui_popup = { workspace = true }
+yvim_ui_menu = { workspace = true }
+yvim_syntax = { workspace = true }
+yvim_treesitter = { workspace = true }
+yvim_lsp = { workspace = true }
+yvim_lsp_types = { workspace = true }
+yvim_completion = { workspace = true }
+yvim_snippets = { workspace = true }
+yvim_git = { workspace = true }
+yvim_git_signs = { workspace = true }
+yvim_session = { workspace = true }
+yvim_project = { workspace = true }
+yvim_keymap = { workspace = true }
+yvim_config = { workspace = true }
+yvim_colors = { workspace = true }
+yvim_api = { workspace = true }
+yvim_rpc = { workspace = true }
+yvim_plugin = { workspace = true }
+yvim_io = { workspace = true }
+yvim_process = { workspace = true }
+yvim_clipboard = { workspace = true }
+yvim_health = { workspace = true }
+yvim_docs = { workspace = true }
+yvim_profiler = { workspace = true }
+yvim_vim_ex = { workspace = true }
+
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+eyre = { workspace = true }
+dirs = "5.0"
+serde_json = { workspace = true }

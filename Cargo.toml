@@ -1,0 +1,174 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/yvim_core",
+    "crates/yvim_rope",
+    "crates/yvim_buffer",
+    "crates/yvim_terminal",
+    "crates/yvim_event_loop",
+    "crates/yvim_renderer",
+    "crates/yvim_ui",
+    "crates/yvim_ui_render",
+    "crates/yvim_vim_engine",
+    "crates/yvim_vim_motions",
+    "crates/yvim_vim_operators",
+    "crates/yvim_vim_registers",
+    "crates/yvim_vim_marks",
+    "crates/yvim_vim_jumplist",
+    "crates/yvim_vim_undo",
+    "crates/yvim_vim_search",
+    "crates/yvim_vim_macros",
+    "crates/yvim_vim_ex",
+    "crates/yvim_leap",
+    "crates/yvim_ui_tree",
+    "crates/yvim_ui_picker",
+    "crates/yvim_ui_which_key",
+    "crates/yvim_ui_bufferline",
+    "crates/yvim_ui_statusline",
+    "crates/yvim_ui_notify",
+    "crates/yvim_ui_terminal",
+    "crates/yvim_ui_dashboard",
+    "crates/yvim_ui_popup",
+    "crates/yvim_ui_menu",
+    "crates/yvim_syntax",
+    "crates/yvim_treesitter",
+    "crates/yvim_lsp",
+    "crates/yvim_lsp_types",
+    "crates/yvim_completion",
+    "crates/yvim_snippets",
+    "crates/yvim_git",
+    "crates/yvim_git_signs",
+    "crates/yvim_session",
+    "crates/yvim_project",
+    "crates/yvim_keymap",
+    "crates/yvim_config",
+    "crates/yvim_colors",
+    "crates/yvim_api",
+    "crates/yvim_rpc",
+    "crates/yvim_plugin",
+    "crates/yvim_io",
+    "crates/yvim_process",
+    "crates/yvim_clipboard",
+    "crates/yvim_health",
+    "crates/yvim_docs",
+    "crates/yvim_profiler",
+    "crates/yvim_bin",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["YVIM Team"]
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.43", features = ["full"] }
+
+# Concurrency
+rayon = "1.10"
+crossbeam = "0.8"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+
+# Data structures
+im = "15.1"
+indexmap = "2.7"
+
+# Error handling
+thiserror = "2.0"
+eyre = "0.6"
+
+# Async traits
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rmp-serde = "1.3"
+
+# Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# File watching
+notify = "7"
+notify-debouncer-full = "0.4"
+
+# Collections
+ahash = "0.8"
+smallvec = "1.14"
+
+# Utilities
+bitflags = "2.8"
+unicode-width = "0.2"
+unicode-segmentation = "1.12"
+regex = "1.11"
+glob = "0.3"
+walkdir = "2.5"
+tempfile = "3"
+
+# Testing / benchmarking
+quickcheck = "1.0"
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = "0.8"
+
+# Lua (for config compatibility)
+mlua = { version = "0.10", features = ["lua54", "vendored", "serialize", "send"] }
+
+# Internal crates (will be filled in as crates are created)
+yvim_core = { path = "crates/yvim_core" }
+yvim_rope = { path = "crates/yvim_rope" }
+yvim_buffer = { path = "crates/yvim_buffer" }
+yvim_terminal = { path = "crates/yvim_terminal" }
+yvim_event_loop = { path = "crates/yvim_event_loop" }
+yvim_renderer = { path = "crates/yvim_renderer" }
+yvim_ui = { path = "crates/yvim_ui" }
+yvim_ui_render = { path = "crates/yvim_ui_render" }
+yvim_vim_engine = { path = "crates/yvim_vim_engine" }
+yvim_vim_motions = { path = "crates/yvim_vim_motions" }
+yvim_vim_operators = { path = "crates/yvim_vim_operators" }
+yvim_vim_registers = { path = "crates/yvim_vim_registers" }
+yvim_vim_marks = { path = "crates/yvim_vim_marks" }
+yvim_vim_jumplist = { path = "crates/yvim_vim_jumplist" }
+yvim_vim_undo = { path = "crates/yvim_vim_undo" }
+yvim_vim_search = { path = "crates/yvim_vim_search" }
+yvim_vim_macros = { path = "crates/yvim_vim_macros" }
+yvim_vim_ex = { path = "crates/yvim_vim_ex" }
+yvim_leap = { path = "crates/yvim_leap" }
+yvim_ui_tree = { path = "crates/yvim_ui_tree" }
+yvim_ui_picker = { path = "crates/yvim_ui_picker" }
+yvim_ui_which_key = { path = "crates/yvim_ui_which_key" }
+yvim_ui_bufferline = { path = "crates/yvim_ui_bufferline" }
+yvim_ui_statusline = { path = "crates/yvim_ui_statusline" }
+yvim_ui_notify = { path = "crates/yvim_ui_notify" }
+yvim_ui_terminal = { path = "crates/yvim_ui_terminal" }
+yvim_ui_dashboard = { path = "crates/yvim_ui_dashboard" }
+yvim_ui_popup = { path = "crates/yvim_ui_popup" }
+yvim_ui_menu = { path = "crates/yvim_ui_menu" }
+yvim_syntax = { path = "crates/yvim_syntax" }
+yvim_treesitter = { path = "crates/yvim_treesitter" }
+yvim_lsp = { path = "crates/yvim_lsp" }
+yvim_lsp_types = { path = "crates/yvim_lsp_types" }
+yvim_completion = { path = "crates/yvim_completion" }
+yvim_snippets = { path = "crates/yvim_snippets" }
+yvim_git = { path = "crates/yvim_git" }
+yvim_git_signs = { path = "crates/yvim_git_signs" }
+yvim_session = { path = "crates/yvim_session" }
+yvim_project = { path = "crates/yvim_project" }
+yvim_keymap = { path = "crates/yvim_keymap" }
+yvim_config = { path = "crates/yvim_config" }
+yvim_colors = { path = "crates/yvim_colors" }
+yvim_api = { path = "crates/yvim_api" }
+yvim_rpc = { path = "crates/yvim_rpc" }
+yvim_plugin = { path = "crates/yvim_plugin" }
+yvim_io = { path = "crates/yvim_io" }
+yvim_process = { path = "crates/yvim_process" }
+yvim_clipboard = { path = "crates/yvim_clipboard" }
+yvim_health = { path = "crates/yvim_health" }
+yvim_docs = { path = "crates/yvim_docs" }
+yvim_profiler = { path = "crates/yvim_profiler" }

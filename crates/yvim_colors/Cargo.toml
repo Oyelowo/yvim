@@ -1,0 +1,16 @@
+[package]
+name = "yvim_colors"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = "0.8"
+tracing = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

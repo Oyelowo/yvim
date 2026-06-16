@@ -1,0 +1,14 @@
+/target
+/target/
+**/*.rs.bk
+Cargo.lock
+node_modules/
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.log
+.env
+.env.local
