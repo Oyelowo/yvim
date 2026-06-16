@@ -2,6 +2,7 @@
 
 use std::io;
 use std::path::PathBuf;
+use std::time::{Duration, Instant};
 
 mod editor;
 use editor::*;
@@ -65,6 +66,9 @@ fn main() -> io::Result<()> {
     let sender = event_loop.sender();
     let redraw = event_loop.redraw_handle();
 
+    // Periodic overlay timer: drives which-key delayed display and notification expiry.
+    let overlay_timer = event_loop.schedule_interval(Duration::from_millis(50));
+
     // Input thread
     std::thread::spawn(move || {
         let mut term = yvim_terminal::Terminal::new().unwrap();
@@ -84,6 +88,17 @@ fn main() -> io::Result<()> {
     // Main loop
     event_loop.run(|event| {
         match event {
+            yvim_event_loop::Event::Timer(id) if id == overlay_timer => {
+                let now = Instant::now();
+                if editor.which_key.check_show(now) {
+                    redraw.request();
+                }
+                let before = editor.notifications.len();
+                editor.notifications.prune_expired();
+                if editor.notifications.len() != before {
+                    redraw.request();
+                }
+            }
             yvim_event_loop::Event::Key(key) => {
                 editor.handle_key(key, &mut vim, &mut ui);
                 redraw.request();

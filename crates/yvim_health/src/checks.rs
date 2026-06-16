@@ -268,6 +268,19 @@ fn which(name: &str) -> Option<String> {
             return Some(candidate.display().to_string());
         }
     }
+
+    // Fallback to common system directories so health checks still work when
+    // the test runner is launched with a restricted PATH.
+    #[cfg(unix)]
+    {
+        for dir in ["/bin", "/usr/bin", "/usr/local/bin", "/sbin", "/usr/sbin"] {
+            let candidate = std::path::Path::new(dir).join(name);
+            if is_executable(&candidate) {
+                return Some(candidate.display().to_string());
+            }
+        }
+    }
+
     None
 }
 
@@ -424,7 +437,9 @@ mod tests {
         unsafe {
             std::env::set_var("PATH", "");
         }
-        assert!(which("sh").is_none());
+        // An empty PATH must not resolve a name that does not exist on the
+        // fallback system directories.
+        assert!(which("definitely_not_a_real_command_12345").is_none());
         unsafe {
             std::env::set_var("PATH", original);
         }

@@ -96,6 +96,11 @@ impl Editor {
             return;
         }
 
+        // Modal overlays consume keys before the normal mode dispatch.
+        if self.handle_overlay_key(key, vim, ui) {
+            return;
+        }
+
         match vim.mode {
             Mode::Normal => self.handle_normal_key(key, vim, ui),
             Mode::Visual(_) => self.handle_visual_key(key, vim, ui),

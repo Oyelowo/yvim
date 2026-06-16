@@ -587,7 +587,7 @@
 - [x] `WhichKey`, nested key maps, visibility state
 - [x] Render popup from keymap tree (`WhichKeyLayout::render_which_key` / `render_to_grid`)
 - [x] Integration with `yvim_keymap` (`WhichKey::from_keymap_tree`)
-- [-] Timeout-based display wired in main event loop (UI crate provides state)
+- [x] Timeout-based display wired in main event loop
 - [x] Nested prefix tests
 - [x] Group label tests
 
@@ -595,7 +595,7 @@
 - [x] Popup shows all children of current prefix
 - [x] Group labels render
 - [x] Unknown prefix handled gracefully
-- [ ] Timeout hides popup
+- [-] Timeout shows/hides popup (show wired; auto-hide on idle not yet implemented)
 
 ---
 
@@ -605,7 +605,7 @@
 - [x] Header/footer, recent files, shortcuts, height fitting
 - [x] Recent files persistence (`load_recent_files` / `save_recent_files`)
 - [x] Recent file deduplication, ordering, and limit enforcement
-- [-] Interactive shortcut handling (action IDs stored; dispatch lives in `yvim_bin`)
+- [x] Interactive shortcut handling (action IDs stored; dispatch lives in `yvim_bin`)
 - [ ] Startup flow integration
 - [x] Rendering at various terminal sizes
 - [x] Recent file limit/deduplication
@@ -1097,6 +1097,8 @@
 - [x] Render output assertions for bufferline/statusline/window/cursor/grid
 - [x] Terminal mode integration (`:terminal`, PTY spawn, key forwarding, screen rendering, `C-\ C-n` escape)
 - [x] Terminal integration tests in headless harness
+- [x] UI overlay dispatch (popup, picker, menu, dashboard, which-key) and commands
+- [x] Notification wiring from editor operations
 - [-] Monolithic integration crate
 - [ ] Full E2E terminal tests with a real shell
 - [ ] Startup time <50ms benchmark

@@ -10,6 +10,7 @@ pub mod lsp;
 pub mod marks;
 pub mod motion;
 pub mod operator;
+pub mod overlay;
 pub mod render;
 pub mod search;
 pub mod syntax;

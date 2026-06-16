@@ -36,10 +36,11 @@ fn tracks_allocations_and_deallocations() {
         after.bytes_deallocated >= during.bytes_deallocated + capacity,
         "bytes_deallocated should increase by at least the Vec capacity"
     );
-    assert!(
-        after.current_allocs <= during.current_allocs,
-        "live allocation count should not increase after dropping the Vec"
-    );
+    // We intentionally do not assert on `current_allocs` here: the global
+    // allocator is shared with the test harness and any background threads, so
+    // a concurrent allocation between snapshots can make the live count rise
+    // even though our Vec was deallocated. The allocation/deallocation/byte
+    // counters above already verify the Vec's lifecycle.
 }
 
 #[test]

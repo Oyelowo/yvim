@@ -28,7 +28,7 @@ impl Editor {
                     let path = parts.get(1).map(PathBuf::from).or_else(|| buf.path.clone());
                     if let Some(ref p) = path {
                         if let Err(e) = std::fs::write(p, buf.to_string()) {
-                            let _ = e;
+                            self.notify_error(format!("write failed: {e}"));
                         } else {
                             buf.mark_clean();
                             if buf.path.is_none() {
@@ -39,6 +39,7 @@ impl Editor {
                                     .unwrap_or_else(|| "[No Name]".to_string());
                             }
                             self.lsp_did_save_buffer(buffer_id);
+                            self.notify_info(format!("saved {}", p.display()));
                         }
                     }
                 }
@@ -60,9 +61,13 @@ impl Editor {
                 } else if let Some(buf) = self.buffers.iter_mut().find(|b| b.id == buffer_id)
                     && let Some(ref p) = buf.path.clone()
                 {
-                    let _ = std::fs::write(p, buf.to_string());
-                    buf.mark_clean();
-                    self.lsp_did_save_buffer(buffer_id);
+                    if let Err(e) = std::fs::write(p, buf.to_string()) {
+                        self.notify_error(format!("write failed: {e}"));
+                    } else {
+                        buf.mark_clean();
+                        self.lsp_did_save_buffer(buffer_id);
+                        self.notify_info(format!("saved {}", p.display()));
+                    }
                 }
                 self.quit_requested = true;
             }
@@ -92,6 +97,26 @@ impl Editor {
             }
             "terminal" | "term" => {
                 self.open_terminal(ui, vim);
+            }
+            "popup" => {
+                let body = parts.get(1..).map(|s| s.join(" ")).unwrap_or_default();
+                self.show_popup_message("Message", &body);
+            }
+            "picker" => match parts.get(1).copied() {
+                Some("buffers") => self.show_picker_buffers(),
+                _ => self.show_picker_files(),
+            },
+            "menu" => {
+                self.show_menu();
+            }
+            "dashboard" => {
+                self.show_dashboard(ui);
+            }
+            "notify" => {
+                let body = parts.get(1..).map(|s| s.join(" ")).unwrap_or_default();
+                if !body.is_empty() {
+                    self.notify_info(body);
+                }
             }
             "e" | "edit" => {
                 if let Some(path_str) = parts.get(1) {
@@ -319,7 +344,7 @@ impl Editor {
                 }
                 self.message = Some(msg);
             }
-            _ => {}
+            name => self.notify_warn(format!("Unknown command: {name}")),
         }
     }
 }
