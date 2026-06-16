@@ -42,6 +42,11 @@ fn main() -> io::Result<()> {
     let mut ui = yvim_ui::UIManager::new();
     ui.resize_all(term_w, term_h.saturating_sub(1));
 
+    // Show the startup dashboard when no file was requested.
+    if args.is_empty() {
+        editor.show_startup_dashboard(&ui);
+    }
+
     // Assign initial buffer to the first window
     {
         let tab = ui.current_tab_mut();

@@ -449,6 +449,11 @@ impl Editor {
         self.dashboard = Some(dashboard);
     }
 
+    /// Show the startup dashboard when the editor was launched without a file.
+    pub(crate) fn show_startup_dashboard(&mut self, ui: &yvim_ui::UIManager) {
+        self.show_dashboard(ui);
+    }
+
     /// Post an informational notification.
     pub(crate) fn notify_info(&mut self, msg: impl Into<String>) {
         self.notifications
@@ -626,6 +631,23 @@ mod tests {
         assert!(h.editor.dashboard.is_some());
         h.feed("<Esc>");
         assert!(h.editor.dashboard.is_none());
+    }
+
+    #[test]
+    fn startup_dashboard_opens_without_file() {
+        let mut h = TestHarness::new("hello");
+        assert!(h.editor.dashboard.is_none());
+        h.editor.show_startup_dashboard(&h.ui);
+        assert!(h.editor.dashboard.is_some());
+        assert!(
+            h.editor
+                .dashboard
+                .as_ref()
+                .unwrap()
+                .shortcuts
+                .iter()
+                .any(|(k, _)| k == "e")
+        );
     }
 
     #[test]

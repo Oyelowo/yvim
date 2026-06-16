@@ -606,7 +606,7 @@
 - [x] Recent files persistence (`load_recent_files` / `save_recent_files`)
 - [x] Recent file deduplication, ordering, and limit enforcement
 - [x] Interactive shortcut handling (action IDs stored; dispatch lives in `yvim_bin`)
-- [ ] Startup flow integration
+- [x] Startup flow integration
 - [x] Rendering at various terminal sizes
 - [x] Recent file limit/deduplication
 
@@ -1099,6 +1099,7 @@
 - [x] Terminal integration tests in headless harness
 - [x] UI overlay dispatch (popup, picker, menu, dashboard, which-key) and commands
 - [x] Notification wiring from editor operations
+- [x] Startup dashboard shown when no file argument
 - [-] Monolithic integration crate
 - [ ] Full E2E terminal tests with a real shell
 - [ ] Startup time <50ms benchmark
