@@ -344,6 +344,16 @@ impl Editor {
                 }
                 self.message = Some(msg);
             }
+            "help" | "h" => match yvim_docs::command::HelpCommand::parse(&cmd) {
+                Ok(help) => match help.execute(&self.help_registry, 80) {
+                    Ok(lines) => {
+                        let topic = help.topic().to_string();
+                        self.show_popup_message(&format!("Help: {topic}"), &lines.join("\n"));
+                    }
+                    Err(e) => self.notify_warn(format!("help: {e}")),
+                },
+                Err(e) => self.notify_warn(format!("help: {e}")),
+            },
             name => self.notify_warn(format!("Unknown command: {name}")),
         }
     }
@@ -508,6 +518,25 @@ mod tests {
         h.feed("ma:marks<CR>");
         let msg = h.editor.message.as_ref().unwrap();
         assert!(msg.contains("a  1 col 1"));
+    }
+
+    #[test]
+    fn help_command_opens_popup() {
+        let mut h = TestHarness::new("hello");
+        h.feed(":help motion_w<CR>");
+        assert!(h.editor.popup.is_some());
+        let popup = h.editor.popup.as_ref().unwrap();
+        assert!(popup.title.as_deref().unwrap().contains("motion_w"));
+    }
+
+    #[test]
+    fn help_unknown_topic_posts_warning() {
+        let mut h = TestHarness::new("hello");
+        h.feed(":help xyzzy_not_found<CR>");
+        assert!(h.editor.popup.is_none());
+        assert!(h.editor.notifications.len() >= 1);
+        let rendered = h.editor.notifications.render(80);
+        assert!(rendered.iter().any(|line| line.contains("xyzzy_not_found")));
     }
 
     #[test]

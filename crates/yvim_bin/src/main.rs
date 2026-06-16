@@ -98,6 +98,9 @@ fn main() -> io::Result<()> {
                 if editor.which_key.check_show(now) {
                     redraw.request();
                 }
+                if editor.which_key.check_hide(now) {
+                    redraw.request();
+                }
                 let before = editor.notifications.len();
                 editor.notifications.prune_expired();
                 if editor.notifications.len() != before {

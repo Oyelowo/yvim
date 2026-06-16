@@ -18,6 +18,10 @@ pub struct WhichKeyPopup {
     pub show_deadline: Option<Instant>,
     /// Delay before showing the popup.
     pub show_delay_ms: u64,
+    /// Deadline after which an idle, visible popup is hidden.
+    pub hide_deadline: Option<Instant>,
+    /// Delay before hiding the popup when no key is pressed.
+    pub hide_delay_ms: u64,
     /// Whether the popup is currently visible.
     pub visible: bool,
 }
@@ -30,6 +34,8 @@ impl WhichKeyPopup {
             pending_keys: Vec::new(),
             show_deadline: None,
             show_delay_ms: 500,
+            hide_deadline: None,
+            hide_delay_ms: 3000,
             visible: false,
         }
     }
@@ -42,9 +48,14 @@ impl WhichKeyPopup {
         self.pending_keys.push(key.clone());
         match self.which_key.push_key(&display_key(&key)) {
             Some(entries) => {
-                self.show_deadline =
-                    Some(Instant::now() + Duration::from_millis(self.show_delay_ms));
-                if self.visible { Some(entries) } else { None }
+                let now = Instant::now();
+                self.show_deadline = Some(now + Duration::from_millis(self.show_delay_ms));
+                if self.visible {
+                    self.hide_deadline = Some(now + Duration::from_millis(self.hide_delay_ms));
+                    Some(entries)
+                } else {
+                    None
+                }
             }
             None => {
                 self.hide();
@@ -59,6 +70,8 @@ impl WhichKeyPopup {
             let _ = self.which_key.back();
             self.update_deadline();
             if self.visible {
+                self.hide_deadline =
+                    Some(Instant::now() + Duration::from_millis(self.hide_delay_ms));
                 self.which_key.current_entries()
             } else {
                 None
@@ -78,6 +91,21 @@ impl WhichKeyPopup {
             && !self.visible
         {
             self.visible = true;
+            self.hide_deadline = Some(now + Duration::from_millis(self.hide_delay_ms));
+            return true;
+        }
+        false
+    }
+
+    /// Check whether the hide deadline has passed and hide the popup.
+    ///
+    /// Returns `true` if the popup was hidden as a result.
+    pub fn check_hide(&mut self, now: Instant) -> bool {
+        if self.visible
+            && let Some(deadline) = self.hide_deadline
+            && now >= deadline
+        {
+            self.hide();
             return true;
         }
         false
@@ -88,6 +116,7 @@ impl WhichKeyPopup {
         self.which_key.hide();
         self.pending_keys.clear();
         self.show_deadline = None;
+        self.hide_deadline = None;
         self.visible = false;
     }
 
@@ -347,5 +376,55 @@ mod tests {
             display_key(&key("x", KeyModifiers::CONTROL | KeyModifiers::ALT)),
             "C-A-x"
         );
+    }
+
+    #[test]
+    fn check_hides_after_idle_timeout() {
+        let mut wk = WhichKey::new();
+        wk.register(&["g", "d"], "Go to definition", None);
+        let mut popup = WhichKeyPopup::new(wk);
+        popup.show_delay_ms = 0;
+        popup.hide_delay_ms = 50;
+
+        popup.feed_key(key("g", KeyModifiers::NONE));
+        popup.check_show(Instant::now());
+        assert!(popup.is_visible());
+
+        std::thread::sleep(Duration::from_millis(60));
+        assert!(popup.check_hide(Instant::now()));
+        assert!(!popup.is_visible());
+    }
+
+    #[test]
+    fn check_hide_resets_when_key_is_fed() {
+        let mut wk = WhichKey::new();
+        wk.register(&["g", "d", "x"], "Go to definition extended", None);
+        let mut popup = WhichKeyPopup::new(wk);
+        popup.show_delay_ms = 0;
+        popup.hide_delay_ms = 100;
+
+        popup.feed_key(key("g", KeyModifiers::NONE));
+        let show_time = Instant::now();
+        popup.check_show(show_time);
+        assert!(popup.is_visible());
+
+        std::thread::sleep(Duration::from_millis(50));
+        popup.feed_key(key("d", KeyModifiers::NONE));
+        // After a fresh key the hide deadline should be in the future.
+        assert!(!popup.check_hide(Instant::now()));
+        assert!(popup.is_visible());
+    }
+
+    #[test]
+    fn check_hide_does_nothing_while_hidden() {
+        let mut wk = WhichKey::new();
+        wk.register(&["g", "d"], "Go to definition", None);
+        let mut popup = WhichKeyPopup::new(wk);
+        popup.show_delay_ms = 10_000;
+        popup.hide_delay_ms = 0;
+
+        popup.feed_key(key("g", KeyModifiers::NONE));
+        assert!(!popup.check_hide(Instant::now()));
+        assert!(!popup.is_visible());
     }
 }

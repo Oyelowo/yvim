@@ -510,7 +510,7 @@ fn config_dir() -> Option<PathBuf> {
 mod tests {
     use std::io::Write;
     use std::path::PathBuf;
-    use std::time::Instant;
+    use std::time::{Duration, Instant};
 
     use yvim_core::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
     use yvim_keymap::Key;
@@ -694,6 +694,30 @@ mod tests {
 
         h.editor.which_key = popup;
         h.feed("<Esc>");
+        assert!(!h.editor.which_key.is_visible());
+    }
+
+    #[test]
+    fn which_key_auto_hides_after_idle() {
+        let mut h = TestHarness::new("hello");
+        let mut wk = WhichKey::new();
+        wk.register(&["g", "d"], "Go to definition", Some("gd"));
+
+        let mut popup = yvim_ui_which_key::WhichKeyPopup::new(wk);
+        popup.show_delay_ms = 0;
+        popup.hide_delay_ms = 10;
+
+        let g = Key {
+            code: "g".into(),
+            modifiers: KeyModifiers::NONE,
+        };
+        popup.feed_key(g);
+        popup.check_show(Instant::now());
+        assert!(popup.is_visible());
+
+        h.editor.which_key = popup;
+        std::thread::sleep(Duration::from_millis(25));
+        h.editor.which_key.check_hide(Instant::now());
         assert!(!h.editor.which_key.is_visible());
     }
 

@@ -86,6 +86,8 @@ pub struct Editor {
     pub dashboard: Option<yvim_ui_dashboard::Dashboard>,
     /// Transient notification manager.
     pub notifications: yvim_ui_notify::NotifyManager,
+    /// Built-in and user help topic registry.
+    pub help_registry: yvim_docs::HelpRegistry,
     /// Pending macro keys to replay.
     #[allow(dead_code)] // queued by macro playback; replay loop integration pending
     pub macro_replay_queue: Vec<yvim_core::KeyEvent>,
@@ -161,6 +163,12 @@ impl Editor {
             which_key: yvim_ui_which_key::WhichKeyPopup::new(yvim_ui_which_key::WhichKey::new()),
             dashboard: None,
             notifications: yvim_ui_notify::NotifyManager::new(),
+            help_registry: {
+                let mut reg = yvim_docs::HelpRegistry::new();
+                yvim_docs::register_builtins(&mut reg);
+                let _ = yvim_docs::loader::load_user_docs(&mut reg);
+                reg
+            },
             macro_replay_queue: Vec::new(),
             find_pending: None,
             motion_g_prefix: false,

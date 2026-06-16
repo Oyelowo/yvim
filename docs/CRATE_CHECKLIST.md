@@ -595,7 +595,7 @@
 - [x] Popup shows all children of current prefix
 - [x] Group labels render
 - [x] Unknown prefix handled gracefully
-- [-] Timeout shows/hides popup (show wired; auto-hide on idle not yet implemented)
+- [x] Timeout shows/hides popup
 
 ---
 
@@ -1056,7 +1056,7 @@
 - [x] `HelpRenderer` for terminal lines with highlighting
 - [x] User help file loading from `~/.config/yvim/doc/` and `./doc/`
 - [x] Tests for command parsing, lookup, rendering, user file loading
-- [ ] `:help` command integration in main editor
+- [x] `:help` command integration in main editor
 - [T] Tag jump support
 
 **Battle-test acceptance criteria**
